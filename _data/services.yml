@@ -1,6 +1,6 @@
 - { title: Headshots,    price: "From €75", blurb: "Polished portraits for LinkedIn, CVs and teams.", includes: ["30–60 minute session", "3 retouched images"] }
 - { title: Celebrations, price: "From €150", blurb: "Relaxed coverage of your party or milestone.", includes: ["1 hour of coverage", "Edited online gallery"] }
 - { title: Music,        price: "From €250", blurb: "Live shots and press photos for artists and venues.", includes: ["Full set coverage", "Quick turnaround"] }
-- { title: Projects,     price: "On request", blurb: "Bespoke creative or commercial work.", includes: ["Planning call", "Custom quote"] }
 - { title: Events,       price: "From €250", blurb: "Conferences, openings and company events.", includes: ["Flexible hours", "Edited online gallery"] }
 - { title: Weddings,     price: "From €750", blurb: "Your day, from preparations to first dance.", includes: ["Full-day coverage", "Edited online gallery"] }
+- { title: Projects,     price: "On request", blurb: "Bespoke creative or commercial work.", includes: ["Planning call", "Custom quote"] }

@@ -63,6 +63,7 @@ body:has(dialog[open]) { overflow: hidden; }
 .btn:hover { transform: translateY(-2px); filter: brightness(1.05); }
 .btn:disabled { opacity: .6; cursor: not-allowed; }
 .btn--small { padding: .45rem 1.1rem; }
+@media (max-width: 799px) { .btn--small { margin-top: 1rem; } }
 .cta-row { margin-top: 2rem; text-align: center; }
 
 /* ---------- Header / nav ---------- */

@@ -1,0 +1,39 @@
+<footer class="site-footer">
+  <div class="container">
+    <div class="site-footer__grid">
+      <nav aria-label="Site links">
+        <h2 class="site-footer__title">Explore</h2>
+        <ul>
+          <li><a href="{{ '/' | relative_url }}">Home</a></li>
+          <li><a href="{{ '/services/' | relative_url }}">Services</a></li>
+          <li><a href="{{ '/booking/' | relative_url }}">Booking &amp; Contact</a></li>
+          <li><a href="{{ '/event/' | relative_url }}">Event photos</a></li>
+        </ul>
+      </nav>
+
+      <nav aria-label="Portfolio">
+        <h2 class="site-footer__title">Portfolio</h2>
+        <ul>
+          {% assign footer_topics = site.topics | sort: 'order' %}
+          {% for t in footer_topics %}
+            <li><a href="{{ t.url | relative_url }}">{{ t.title }}</a></li>
+          {% endfor %}
+        </ul>
+      </nav>
+
+      <address>
+        <h2 class="site-footer__title">Contact</h2>
+        <p><a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a></p>
+        <p><a href="tel:{{ site.contact.phone_link }}">{{ site.contact.phone }}</a></p>
+        <p><a href="{{ site.contact.instagram }}" rel="noopener" target="_blank">Instagram</a></p>
+      </address>
+    </div>
+
+    <div class="site-footer__legal">
+      <p><strong>{{ site.company.name }}</strong></p>
+      <p>KVK: {{ site.company.kvk }}</p>
+      <p>BTW-id: {{ site.company.btw }}</p>
+      <p>&copy; {{ site.time | date: "%Y" }} {{ site.company.name }}</p>
+    </div>
+  </div>
+</footer>

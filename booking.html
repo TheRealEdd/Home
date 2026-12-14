@@ -1,0 +1,43 @@
+---
+layout: default
+title: Booking & Contact
+permalink: /booking/
+scripts: [form.js]
+---
+<section class="container section booking">
+  <div>
+    <h1>Book or get in touch</h1>
+    <p class="lede">Tell me a bit about your plans and I’ll get back to you soon.</p>
+    <form class="form" action="https://api.web3forms.com/submit" method="POST" data-web3form data-email="{{ site.contact.email }}">
+      <input type="hidden" name="access_key" value="{{ site.web3forms_key }}">
+      <input type="hidden" name="subject" value="New enquiry from ehrocca.com">
+      <input type="hidden" name="from_name" value="ehrocca.com">
+      <input type="checkbox" name="botcheck" class="honeypot" tabindex="-1" autocomplete="off">
+
+      <label>Name <input type="text" name="name" required autocomplete="name"></label>
+      <label>Email <input type="email" name="email" required autocomplete="email"></label>
+      <label>Phone (optional) <input type="tel" name="phone" autocomplete="tel"></label>
+      <label>Type of shoot
+        <select name="type">
+          {% assign form_topics = site.topics | sort: 'order' %}
+          {% for t in form_topics %}<option>{{ t.title }}</option>{% endfor %}
+          <option>Something else</option>
+        </select>
+      </label>
+      <label>Date (if known) <input type="date" name="date"></label>
+      <label>Location <input type="text" name="location"></label>
+      <label class="form__full">Message <textarea name="message" rows="6" required></textarea></label>
+      <div class="form__full">
+        <button class="btn" type="submit">Send message</button>
+        <p class="form__status" role="status"></p>
+      </div>
+    </form>
+  </div>
+  <aside class="booking__details">
+    <h2>Direct contact</h2>
+    <p><a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a></p>
+    <p><a href="tel:{{ site.contact.phone_link }}">{{ site.contact.phone }}</a></p>
+    <p><a href="{{ site.contact.instagram }}" rel="noopener">Instagram</a></p>
+    <p>Based in Groningen, happy to travel.</p>
+  </aside>
+</section>

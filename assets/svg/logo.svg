@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_2" data-name="Layer 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140.61 91.75">
+  <defs>
+    <style>
+      .cls-1 {
+        font-size: 23.05px;
+      }
+
+      .cls-1, .cls-2 {
+        fill: #003340;
+        font-family: FranklinGothic-Heavy, 'Franklin Gothic Heavy';
+        font-weight: 800;
+      }
+
+      .cls-2 {
+        font-size: 71.97px;
+      }
+
+      .cls-3 {
+        letter-spacing: -.01em;
+      }
+    </style>
+  </defs>
+  <g id="Layer_1-2" data-name="Layer 1">
+    <g>
+      <text class="cls-2" transform="translate(0 59.99)"><tspan x="0" y="0">EHR</tspan></text>
+      <text class="cls-1" transform="translate(1.04 84.68)"><tspan x="0" y="0">Photograp</tspan><tspan class="cls-3" x="113.33" y="0">h</tspan><tspan x="126.67" y="0">y</tspan></text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="{{ site.lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% if page.noindex %}<meta name="robots" content="noindex, nofollow">{% endif %}
+  {% seo %}
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+  <link rel="preload" href="{{ '/assets/fonts/barlow-condensed/BarlowCondensed-ExtraBoldItalic.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <script src="{{ '/assets/js/site.js' | relative_url }}" defer></script>
+  {% for s in page.scripts %}<script src="{{ '/assets/js/' | append: s | relative_url }}" defer></script>
+  {% endfor %}
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  {% include header.html %}
+  <main id="main">
+    {{ content }}
+  </main>
+  {% include footer.html %}
+</body>
+</html>

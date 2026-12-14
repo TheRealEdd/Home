@@ -1,0 +1,8 @@
+<dialog class="lightbox" id="lightbox" aria-label="Image viewer">
+  <button class="lightbox__btn lightbox__close" type="button" aria-label="Close">&times;</button>
+  {% if include.select %}<button class="lightbox__btn lightbox__select" type="button" aria-pressed="false">Select</button>{% endif %}
+  <button class="lightbox__btn lightbox__prev" type="button" aria-label="Previous image">&#8249;</button>
+  <figure class="lightbox__figure"><img class="lightbox__img" alt=""></figure>
+  <button class="lightbox__btn lightbox__next" type="button" aria-label="Next image">&#8250;</button>
+  <p class="lightbox__count" aria-live="polite"></p>
+</dialog>

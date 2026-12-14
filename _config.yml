@@ -1,0 +1,41 @@
+title: Edward Rocca Photography
+description: Edward Rocca, photographer based in Groningen. Celebrations, headshots, music, projects, events and weddings.
+url: "https://ehrocca.com"
+baseurl: ""
+lang: en
+
+web3forms_key: f4ea734a-f88e-419f-9754-6d26657091de
+
+company:
+  name: EHR Design & Creation
+  kvk: "42082223"
+  btw: "NL 0054 81 754 B39"
+contact:
+  email: ehrocca@outlook.com
+  phone: "+31 6 49 43 57 06"
+  phone_link: "+31649435357"
+  instagram: https://www.instagram.com/edwardrocca/
+
+plugins:
+  - jekyll-sitemap
+  - jekyll-seo-tag
+
+collections:
+  topics:
+    output: true
+    permalink: /:name/
+  galleries:
+    output: true
+    permalink: /event/:name/
+
+defaults:
+  - scope: { path: "", type: topics }
+    values: { layout: topic, scripts: [lightbox.js] }
+  - scope: { path: "", type: galleries }
+    values:
+      layout: event-gallery
+      sitemap: false
+      noindex: true
+      scripts: [lightbox.js, event.js]
+
+exclude: [images-src, events-src, scripts, node_modules, package.json, package-lock.json, Gemfile, Gemfile.lock, README.md]

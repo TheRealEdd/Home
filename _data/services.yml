@@ -1,0 +1,6 @@
+- { title: Celebrations, price: "From €XXX", blurb: "Relaxed coverage of your party or milestone.", includes: ["X hours of coverage", "Edited online gallery"] }
+- { title: Headshots,    price: "From €XXX", blurb: "Polished portraits for LinkedIn, CVs and teams.", includes: ["30–60 minute session", "X retouched images"] }
+- { title: Music,        price: "From €XXX", blurb: "Live shots and press photos for artists and venues.", includes: ["Full set coverage", "Quick turnaround"] }
+- { title: Projects,     price: "On request", blurb: "Bespoke creative or commercial work.", includes: ["Planning call", "Custom quote"] }
+- { title: Events,       price: "From €XXX", blurb: "Conferences, openings and company events.", includes: ["Flexible hours", "Edited online gallery"] }
+- { title: Weddings,     price: "From €XXX", blurb: "Your day, from preparations to first dance.", includes: ["Full-day coverage", "Edited online gallery"] }

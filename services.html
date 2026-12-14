@@ -1,0 +1,20 @@
+---
+layout: default
+title: Services
+permalink: /services/
+---
+<section class="container section">
+  <h1>Services</h1>
+  <p class="lede">Every shoot is tailored, so these are starting points. Get in touch for a quote.</p>
+  <ul class="panels">
+    {% for s in site.data.services %}
+      <li class="panel">
+        <h2>{{ s.title }}</h2>
+        <p class="panel__price">{{ s.price }}</p>
+        <p>{{ s.blurb }}</p>
+        <ul>{% for i in s.includes %}<li>{{ i }}</li>{% endfor %}</ul>
+      </li>
+    {% endfor %}
+  </ul>
+  <p class="cta-row"><a class="btn" href="{{ '/booking/' | relative_url }}">Book Now!</a></p>
+</section>

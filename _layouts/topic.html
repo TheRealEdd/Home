@@ -1,0 +1,26 @@
+---
+layout: default
+---
+{% assign hero = site.data.images[page.slug].hero %}
+{% assign gallery = site.data.images[page.slug].images %}
+
+<section class="topic-hero">
+  <div class="topic-hero__media">
+    {% include picture.html folder=page.slug img=hero alt="" sizes="100vw" loading="eager" priority=true %}
+  </div>
+  <div class="container topic-hero__text">
+    <h1>{{ page.title }}</h1>
+    <p>{{ page.lede }}</p>
+  </div>
+</section>
+
+<section class="container section">
+  <ul class="gallery">
+    {% for img in gallery %}
+      {% capture alt %}{{ page.title }} photo {{ forloop.index }}{% endcapture %}
+      {% include gallery-item.html folder=page.slug img=img alt=alt %}
+    {% endfor %}
+  </ul>
+</section>
+
+{% include lightbox.html %}

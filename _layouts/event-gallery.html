@@ -1,0 +1,49 @@
+---
+layout: default
+---
+{% assign ev = site.data.events[page.slug] %}
+<section class="container section" data-event="{{ page.slug }}">
+  <h1>{{ page.title }}</h1>
+  <p class="lede">{{ page.lede }}</p>
+
+  <ul class="gallery">
+    {% for img in ev.images %}
+      {% assign base = '/assets/events/' | append: page.slug %}
+      {% assign full = base | append: '/full/' | append: img.name | append: '.jpg' | relative_url %}
+      <li class="gallery__item">
+        <a href="{{ full }}" data-lightbox data-srcset="">
+          <img src="{{ base | append: '/thumb/' | append: img.name | append: '.webp' | relative_url }}"
+               width="{{ img.tw }}" height="{{ img.th }}"
+               alt="{{ page.title }} photo {{ forloop.index }}" loading="lazy" decoding="async">
+        </a>
+        <label class="pick">
+          <input type="checkbox" data-name="{{ img.name }}.jpg" data-url="{{ full }}" aria-label="Select photo {{ forloop.index }}">
+          <span aria-hidden="true"></span>
+        </label>
+      </li>
+    {% endfor %}
+  </ul>
+</section>
+
+<div class="event-bar" role="region" aria-label="Your selection">
+  <span><strong id="pick-count">0</strong> selected</span>
+  <button class="link-btn" type="button" id="pick-all">Select all</button>
+  <button class="link-btn" type="button" id="pick-none">Clear</button>
+  <button class="btn btn--small" type="button" id="download" disabled>Download</button>
+  <p class="event-bar__status" id="dl-status" role="status"></p>
+</div>
+
+<dialog class="terms" id="terms" aria-labelledby="terms-title">
+  <form method="dialog">
+    <h2 id="terms-title">Before you download</h2>
+    <p>These photos are for <strong>personal use only</strong>, such as sharing on your own social media, <strong>with credit</strong> to Edward Rocca (@edwardrocca). They may not be used commercially or resold.</p>
+    <p>Need a higher resolution or have another use in mind? Get in touch at <a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a>.</p>
+    <label class="terms__agree"><input type="checkbox" id="terms-agree"> I understand and agree</label>
+    <div class="terms__actions">
+      <button class="btn btn--ghost" value="cancel">Cancel</button>
+      <button class="btn" id="terms-go" value="go" disabled>Download</button>
+    </div>
+  </form>
+</dialog>
+
+{% include lightbox.html select=true %}

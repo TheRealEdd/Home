@@ -1,0 +1,17 @@
+---
+layout: default
+title: Event photos
+permalink: /event/
+noindex: true
+scripts: [event-lookup.js]
+---
+<section class="container section">
+  <h1>Event photos</h1>
+  <p class="lede">Enter your event code to find your photos.</p>
+  <form class="lookup__form" data-lookup data-base="{{ '/event/' | relative_url }}">
+    <label for="code">Event code</label>
+    <input id="code" type="text" autocomplete="off" autocapitalize="characters" required>
+    <button class="btn" type="submit">Find photos</button>
+    <p class="form__status" role="status"></p>
+  </form>
+</section>

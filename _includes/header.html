@@ -1,0 +1,24 @@
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="brand" href="{{ '/' | relative_url }}">
+      <img src="{{ '/assets/svg/logo.svg' | relative_url }}" alt="Edward Rocca, home">
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>Home</a></li>
+        <li class="has-submenu">
+          <a href="{{ '/#portfolio' | relative_url }}"{% if page.collection == 'topics' %} aria-current="true"{% endif %}>Portfolio</a>
+          <ul class="submenu">
+            {% assign nav_topics = site.topics | sort: 'order' %}
+            {% for t in nav_topics %}
+              <li><a href="{{ t.url | relative_url }}"{% if page.url == t.url %} aria-current="page"{% endif %}>{{ t.title }}</a></li>
+            {% endfor %}
+          </ul>
+        </li>
+        <li><a href="{{ '/services/' | relative_url }}"{% if page.url == '/services/' %} aria-current="page"{% endif %}>Services</a></li>
+        <li><a class="btn btn--small" href="{{ '/booking/' | relative_url }}">Book Now!</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>

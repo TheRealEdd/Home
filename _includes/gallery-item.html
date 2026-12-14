@@ -1,0 +1,11 @@
+{%- assign g_base = '/assets/img/' | append: include.folder | append: '/' | append: include.img.name | append: '-' -%}
+{%- capture g_srcset -%}
+  {%- for w in include.img.sizes -%}
+    {{ g_base | append: w | append: '.webp' | relative_url }} {{ w }}w{% unless forloop.last %}, {% endunless %}
+  {%- endfor -%}
+{%- endcapture -%}
+<li class="gallery__item">
+  <a href="{{ g_base | append: include.img.sizes.last | append: '.webp' | relative_url }}" data-lightbox data-srcset="{{ g_srcset }}">
+    {% include picture.html folder=include.folder img=include.img alt=include.alt sizes="(min-width: 1500px) 25vw, (min-width: 1000px) 33vw, (min-width: 640px) 50vw, 100vw" %}
+  </a>
+</li>

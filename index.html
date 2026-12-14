@@ -1,0 +1,50 @@
+---
+layout: default
+title: Photographer in Groningen
+scripts: [event-lookup.js]
+---
+{% assign portrait = site.data.images.home.hero %}
+<section class="hero">
+  <div class="container hero__inner">
+    <div class="hero__portrait">
+      {% include picture.html folder="home" img=portrait alt="Portrait of Edward Rocca" sizes="(min-width: 800px) 40vw, 90vw" loading="eager" priority=true %}
+    </div>
+    <div class="hero__text">
+      <h1>Hi, I’m Edward, your photographer based in Groningen. I’m an eager creative with a love for my work. It would be my pleasure to capture your next gig.</h1>
+      <!-- <p>I’m an eager creative with a love for my work. It would be my pleasure to capture your next gig.</p> -->
+      <div class="cta-row"><a class="btn" href="{{ '/booking/' | relative_url }}">Book Now!</a></div>
+    </div>
+  </div>
+  <div class="hero__wave" aria-hidden="true"></div>
+</section>
+
+<section id="portfolio" class="container section">
+  <h2 class="visually-hidden">Portfolio</h2>
+  <ul class="cards">
+    {% assign home_topics = site.topics | sort: 'order' %}
+    {% for t in home_topics %}
+      {% assign card_hero = site.data.images[t.slug].hero %}
+      <li>
+        <a class="card" href="{{ t.url | relative_url }}">
+          {% include picture.html folder=t.slug img=card_hero alt="" sizes="(min-width: 1000px) 33vw, (min-width: 640px) 50vw, 100vw" %}
+          <span class="card__title">{{ t.title }}</span>
+        </a>
+      </li>
+    {% endfor %}
+  </ul>
+</section>
+
+<section class="container section">
+  <div class="event-cta">
+    <div>
+      <h2>Find your event photos</h2>
+      <p>Were you at one of my events? Enter your event code to view and download your photos.</p>
+    </div>
+    <form class="lookup__form lookup__form--inline" data-lookup data-base="{{ '/event/' | relative_url }}">
+      <label class="visually-hidden" for="code">Event code</label>
+      <input id="code" type="text" placeholder="Event code" autocomplete="off" autocapitalize="characters" required>
+      <button class="btn" type="submit">Find my photos</button>
+      <p class="form__status" role="status"></p>
+    </form>
+  </div>
+</section>

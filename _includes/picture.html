@@ -1,0 +1,15 @@
+{%- if include.img -%}
+{%- assign p_base = '/assets/img/' | append: include.folder | append: '/' | append: include.img.name | append: '-' -%}
+{%- capture p_srcset -%}
+  {%- for w in include.img.sizes -%}
+    {{ p_base | append: w | append: '.webp' | relative_url }} {{ w }}w{% unless forloop.last %}, {% endunless %}
+  {%- endfor -%}
+{%- endcapture -%}
+<img src="{{ p_base | append: include.img.sizes.first | append: '.webp' | relative_url }}"
+     srcset="{{ p_srcset }}"
+     sizes="{{ include.sizes | default: '100vw' }}"
+     width="{{ include.img.width }}" height="{{ include.img.height }}"
+     alt="{{ include.alt }}"
+     loading="{{ include.loading | default: 'lazy' }}" decoding="async"
+     {%- if include.priority %} fetchpriority="high"{% endif %}>
+{%- endif -%}

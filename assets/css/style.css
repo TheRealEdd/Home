@@ -268,13 +268,84 @@ body:has(dialog[open]) { overflow: hidden; }
 .lookup__form input:focus { border-color: var(--ink); }
 
 /* ---------- Event code panel (home) ---------- */
-.event-cta { display: grid; gap: 1.5rem; align-items: center; padding: 2rem; background: var(--sand); border-radius: var(--radius); }
-.event-cta h2 { margin: 0 0 .25rem; }
-.event-cta p { margin: 0; }
-@media (min-width: 800px) { .event-cta { grid-template-columns: 1fr 1fr; } }
+.event-cta {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+    align-items: center;
+    padding: 2rem;
+    background: var(--sand);
+    border-radius: var(--radius);
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+}
 
-.lookup__form--inline { grid-template-columns: 1fr auto; max-width: none; }
-.lookup__form--inline .form__status { grid-column: 1 / -1; margin: 0; }
-.lookup__form--inline .form__status:empty { display: none; }
+.event-cta > div,
+.event-cta > form {
+    min-width: 0;
+}
+
+.event-cta h2 {
+    margin: 0 0 .25rem;
+}
+
+.event-cta p {
+    margin: 0;
+}
+
+/* Desktop layout */
+@media (min-width: 800px) {
+    .event-cta {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+}
+
+/* ---------- Event lookup form ---------- */
+.lookup__form--inline {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: .5rem;
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+.lookup__form--inline input {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+.lookup__form--inline button {
+    white-space: nowrap;
+    min-width: 0;
+}
+
+.lookup__form--inline .form__status {
+    grid-column: 1 / -1;
+    margin: 0;
+}
+
+.lookup__form--inline .form__status:empty {
+    display: none;
+}
 
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Mobile layout */
+@media (max-width: 600px) {
+    .event-cta {
+        padding: 1.25rem;
+    }
+
+    .lookup__form--inline {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .lookup__form--inline input,
+    .lookup__form--inline button {
+        width: 100%;
+    }
+}

@@ -1,5 +1,5 @@
 ---
 title: Celebrations
 order: 2
-lede: Birthdays, graduations, anniversaries. The moments worth remembering.
+lede: Graduations, birthdays, anniversaries. I capture the important moments, so you can focus on experiencing them.
 ---
